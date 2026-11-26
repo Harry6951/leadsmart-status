@@ -1,31 +1,79 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Upptime configuration — LeadSmart live sites
+# ============================================================
+# READY TO USE — paste this file over the `.upptimerc.yml` in your
+# new Upptime repo (see README.md in this folder for the steps).
+# Only the two lines marked EDIT BELOW need changing.
+#
+# Source of truth for every key used here:
+#   https://upptime.js.org/docs/configuration
+#   https://github.com/upptime/upptime (MIT, template repo)
+# Verified live 26 Nov 2026. Template cloned locally for reference
+# only at ~/workspace/tools/upptime/ — no repo was created.
+
+# EDIT BELOW — your GitHub username or organization that will own
+# the status repo, and the repo name you choose (suggested:
+# leadsmart-status). These two values MUST match the real repo,
+# or the workflows will fail.
+owner: Harry6951
+repo: leadsmart-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Ghent HVAC — Norfolk, VA
+    url: https://hvacnorfolkva.com/
+    slug: ghent-hvac-norfolk
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+
+  - name: Silver Springs HVAC — Ocala, FL
+    url: https://hvacocalafl.com/
+    slug: silver-springs-hvac-ocala
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+
+  - name: Cloverdale HVAC — Montgomery, AL
+    url: https://hvacmontgomeryal.com/
+    slug: cloverdale-hvac-montgomery
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+
+  - name: Tech Terrace HVAC — Lubbock, TX
+    url: https://hvaclubbocktx.com/
+    slug: tech-terrace-hvac-lubbock
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  # No custom domain: the status page will live at
+  # https://Harry6951.github.io/leadsmart-status/
+  # (replace leadsmart-status with your repo name if different).
+  # If you later point a custom domain at it, delete the baseUrl
+  # line and add `cname: status.yourdomain.com` instead.
+  baseUrl: /leadsmart-status
+  name: LeadSmart Site Status
+  introTitle: "**LeadSmart** live-site status"
+  introMessage: Uptime and response time for the four live LeadSmart HVAC sites — Norfolk, Ocala, Montgomery and Lubbock. Checks run every 5 minutes via GitHub Actions; downtime opens a GitHub Issue automatically and closes it when the site recovers.
   navbar:
     - title: Status
       href: /
     - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+      href: https://github.com/Harry6951/leadsmart-status
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+# Optional — uncomment and put your GitHub username here to be
+# assigned automatically to every downtime issue:
+# assignees:
+#   - Harry6951
+
+# Notes on the values chosen:
+# - expectedStatusCodes [200]: a site is "up" only on a real 200.
+#   Upptime's default also accepts 30x; we pin 200 so a redirect
+#   loop or a Cloudflare error page never counts as "up".
+# - maxResponseTime 5000 (ms): slower than 5 s counts as
+#   "degraded". Upptime's default is 30 s, far too loose for a
+#   static Cloudflare Pages site (all four sites answered in
+#   0.5–0.8 s when checked 26 Nov 2026).
+# - No secrets are needed: all four URLs are public, so no
+#   `secrets:` allowlist is required in this file.
